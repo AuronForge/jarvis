@@ -1,0 +1,23 @@
+id: api-microservice
+name: API / Microsserviço Técnico
+description: Squad enxuta orientada a contratos OpenAPI 3.1, SQL/DDL, performance, CI/CD e segurança de APIs (pula UX e FinOps).
+recommended_skip_stages: [business, ux]
+discovery_hints:
+  - Focar em SLA, throughput, autenticação (OAuth2/API Keys), versionamento de contratos e observabilidade.
+seat_modes:
+  pm: agent
+  po: agent
+  designer: "off"
+  business_finops: "off"
+  pmo: hybrid
+  architect: hybrid
+  backend: agent
+  frontend: "off"
+  devops: agent
+  data_ai: "off"
+  mobile: "off"
+  qa: agent
+  appsec: agent
+  legal_dpo: "off"
+  pmm_gtm: "off"
+  tech_writer: agent

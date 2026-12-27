@@ -1,0 +1,114 @@
+{
+  "$schema": "https://design-tokens.org/schema.json",
+  "brand": {
+    "name": "Jarvis",
+    "endorsement": "by AuronForge",
+    "ecosystem": "AuronForge AI Hub",
+    "direction": "Hybrid Nexus (Time Híbrido Entrelaçado & Decision Gates)",
+    "logoMark": "Hybrid Nexus",
+    "tagline": "Sua squad híbrida. Da ideia ao handoff dev-ready.",
+    "roleInHub": "Time de Criação Híbrido (16 Papéis, Pipeline 8 Etapas, Skills Determinísticas + IA & Handoff Dev-Ready)",
+    "siblingBrands": ["Ultron", "Minerva", "Alexandria"]
+  },
+  "color": {
+    "parent": {
+      "ink": "#101419",
+      "paper": "#f5f6f8",
+      "gold": "#ffc400",
+      "goldHover": "#ffda59",
+      "action": "#006b95",
+      "muted": "#4b586a",
+      "border": "#d8dee6"
+    },
+    "jarvis": {
+      "petrol950": "#082a3a",
+      "petrol900": "#0b3a50",
+      "petrol800": "#0f4c68",
+      "petrol700": "#006b95",
+      "cyan50": "#eaf8ff",
+      "cyan200": "#a9e4ff",
+      "cyan300": "#71d1f6",
+      "cyan500": "#00a6e2",
+      "gold100": "#fff6cc",
+      "gold400": "#ffda59",
+      "gold500": "#ffc400",
+      "gold700": "#9a7000"
+    },
+    "squadModes": {
+      "agent": {
+        "light": "#006b95",
+        "dark": "#71d1f6"
+      },
+      "hybrid": {
+        "light": "#9a7000",
+        "dark": "#ffc400"
+      },
+      "human": {
+        "light": "#059669",
+        "dark": "#34d399"
+      },
+      "off": {
+        "light": "#647286",
+        "dark": "#8b98a8"
+      }
+    },
+    "decisionGate": {
+      "approved": "#10b981",
+      "caveats": "#f59e0b",
+      "revision": "#ef4444",
+      "pending": "#00a6e2",
+      "skipped": "#647286"
+    },
+    "skillEngine": {
+      "deterministic": "#10b981",
+      "ai": "#00a6e2",
+      "hybrid": "#ffc400"
+    },
+    "qualityScore": {
+      "pass": "#10b981",
+      "warn": "#f59e0b",
+      "fail": "#ef4444"
+    },
+    "protocol": {
+      "mcpActive": "#00a6e2",
+      "traceLinkLight": "#006b95",
+      "traceLinkDark": "#71d1f6",
+      "impactAlert": "#f59e0b",
+      "endorseGold": "#ffc400"
+    },
+    "light": {
+      "bg": "#f5f6f8",
+      "surface": "#ffffff",
+      "surfaceElevated": "#ebeef3",
+      "text": "#101419",
+      "textSecondary": "#4b586a",
+      "textMuted": "#647286",
+      "border": "#d8dee6",
+      "accent": "#006b95"
+    },
+    "dark": {
+      "bg": "#101419",
+      "surface": "#171e26",
+      "surfaceElevated": "#202c3b",
+      "text": "#f5f6f8",
+      "textSecondary": "#b8c2ce",
+      "textMuted": "#8b98a8",
+      "border": "#344152",
+      "accent": "#71d1f6"
+    }
+  },
+  "typography": {
+    "fontSans": "Inter, system-ui, sans-serif",
+    "fontMono": "JetBrains Mono, ui-monospace, monospace",
+    "trackingDisplay": "-0.045em",
+    "trackingHeading": "-0.03em",
+    "trackingEyebrow": "0.08em",
+    "editorialMeasure": "72ch"
+  },
+  "radius": {
+    "sm": "6px",
+    "md": "10px",
+    "lg": "14px",
+    "pill": "9999px"
+  }
+}

@@ -1,0 +1,24 @@
+id: saas-b2b
+name: SaaS B2B Completo
+description: Squad completa para produtos SaaS B2B com FinOps, UX/Protótipos, Contratos OpenAPI/SQL, AppSec/Pentest e LGPD.
+recommended_skip_stages: []
+discovery_hints:
+  - Validar modelo multi-tenant, planos de assinatura e gestão de permissões (RBAC).
+  - Mapear requisitos LGPD e integrações corporativas (SSO, webhooks, relatórios).
+seat_modes:
+  pm: agent
+  po: agent
+  designer: agent
+  business_finops: agent
+  pmo: agent
+  architect: hybrid
+  backend: hybrid
+  frontend: hybrid
+  devops: hybrid
+  data_ai: agent
+  mobile: "off"
+  qa: agent
+  appsec: agent
+  legal_dpo: agent
+  pmm_gtm: agent
+  tech_writer: "off"

@@ -1,0 +1,23 @@
+id: produto-ia-rag
+name: Produto de IA / Agentes / RAG
+description: Squad especializada em produtos com LLMs, RAG, avaliação de qualidade (evals), FinOps de tokens e proteção contra Prompt Injection.
+recommended_skip_stages: []
+discovery_hints:
+  - Definir fontes de conhecimento, métricas de avaliação (evals), teto de custo por requisição e guardrails de segurança IA.
+seat_modes:
+  pm: agent
+  po: agent
+  designer: agent
+  business_finops: agent
+  pmo: agent
+  architect: hybrid
+  backend: hybrid
+  frontend: hybrid
+  devops: hybrid
+  data_ai: agent
+  mobile: "off"
+  qa: agent
+  appsec: agent
+  legal_dpo: agent
+  pmm_gtm: "off"
+  tech_writer: "off"

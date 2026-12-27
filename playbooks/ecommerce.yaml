@@ -1,0 +1,23 @@
+id: ecommerce
+name: E-commerce / Marketplace
+description: Squad completa para varejo digital e marketplaces com foco em conversão, checkout seguro, antifraude, FinOps e GTM.
+recommended_skip_stages: []
+discovery_hints:
+  - Mapear meios de pagamento, logística/frete, conciliação financeira, antifraude e proteção de dados de compradores.
+seat_modes:
+  pm: agent
+  po: agent
+  designer: agent
+  business_finops: agent
+  pmo: agent
+  architect: hybrid
+  backend: hybrid
+  frontend: hybrid
+  devops: hybrid
+  data_ai: agent
+  mobile: hybrid
+  qa: agent
+  appsec: agent
+  legal_dpo: agent
+  pmm_gtm: agent
+  tech_writer: "off"

@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+dist/
+build/
+
+# Node / TS
+node_modules/
+packages/*/dist/
+packages/web/dist/
+*.tsbuildinfo
+
+# Environment & Local Data
+.env
+.env.local
+workspaces/
+*.db
+*.sqlite
+*.log

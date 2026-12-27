@@ -1,0 +1,21 @@
+{
+  "name": "jarvis-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/shared",
+    "packages/cli",
+    "packages/mcp-local",
+    "packages/web"
+  ],
+  "scripts": {
+    "build": "npm run build -w packages/shared && npm run build -w packages/cli && npm run build -w packages/mcp-local && npm run build -w packages/web",
+    "build:cli": "npm run build -w packages/shared && npm run build -w packages/cli",
+    "build:mcp": "npm run build -w packages/mcp-local",
+    "build:web": "npm run build -w packages/shared && npm run build -w packages/web",
+    "dev:web": "npm run dev -w packages/web",
+    "jarvis": "node packages/cli/dist/index.js",
+    "mcp": "node packages/mcp-local/dist/index.js",
+    "pf": "node packages/cli/dist/index.js"
+  }
+}

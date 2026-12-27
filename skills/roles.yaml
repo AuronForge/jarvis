@@ -1,0 +1,145 @@
+# Jarvis · Catálogo Oficial dos 16 Papéis do Time de Criação Híbrido
+roles:
+  - id: pm
+    name: Product Manager (PM)
+    area: Produto, Negócio & Gestão
+    mission: Discovery multi-rodada (Radar de Lacunas), problema, personas, benchmark, visão, KPIs e estratégia.
+    default_mode: agent
+    primary_stages: [discovery, strategy]
+    review_stages: [business, ux, backlog]
+    default_skills: [discovery-interview, rice-calculator]
+
+  - id: po
+    name: Product Owner (PO)
+    area: Produto, Negócio & Gestão
+    mission: Recorte de MVP (MoSCoW/RICE), épicos, user stories BDD/Gherkin, refino de backlog e plano de sprints.
+    default_mode: agent
+    primary_stages: [strategy, backlog]
+    review_stages: [discovery, ux, architect]
+    default_skills: [backlog-integrity-audit, rice-calculator]
+
+  - id: designer
+    name: Product Designer (UX/UI)
+    area: Produto, Negócio & Gestão
+    mission: Jornadas do usuário, arquitetura de informação, mapa de telas, fluxos e protótipos interativos HTML.
+    default_mode: agent
+    primary_stages: [discovery, ux]
+    review_stages: [strategy, backlog]
+    default_skills: [user-journeys, interactive-html-prototype]
+
+  - id: business_finops
+    name: Business / FinOps Analyst
+    area: Produto, Negócio & Gestão
+    mission: Lean Canvas, proposta de valor, monetização, estimativa de esforço/custos e viabilidade financeira.
+    default_mode: hybrid
+    primary_stages: [business]
+    review_stages: [discovery, strategy]
+    default_skills: [finops-calculator, rice-calculator]
+
+  - id: pmo
+    name: PMO / Delivery Manager
+    area: Produto, Negócio & Gestão
+    mission: Cronograma/Gantt, matriz de riscos, Matriz RACI, baselines, controle de mudanças e Análise de Impacto.
+    default_mode: agent
+    primary_stages: [strategy, backlog, export]
+    review_stages: [business, strategy, backlog]
+    default_skills: [stage-consistency-audit]
+
+  - id: architect
+    name: Solutions Architect / Tech Lead
+    area: Engenharia, Dados & Operação
+    mission: Arquitetura macro, ADRs, trade-offs, ERD, integrações, diagramas Mermaid e sequencediagram.org.
+    default_mode: hybrid
+    primary_stages: [architect]
+    review_stages: [discovery, ux, backlog, security_qa]
+    default_skills: [tech-spec-adr, diagram-linter]
+
+  - id: backend
+    name: Backend Specialist
+    area: Engenharia, Dados & Operação
+    mission: Contratos de API (OpenAPI 3.1), modelagem de dados (SQL/DDL), regras de domínio, filas e performance.
+    default_mode: hybrid
+    primary_stages: [architect]
+    review_stages: [backlog, security_qa]
+    default_skills: [tech-spec-adr, openapi-linter, sql-ddl-linter]
+
+  - id: frontend
+    name: Frontend Specialist
+    area: Engenharia, Dados & Operação
+    mission: Arquitetura de UI/estado, design tokens, componentes, acessibilidade e consumo de APIs.
+    default_mode: hybrid
+    primary_stages: [ux, architect]
+    review_stages: [ux, backlog]
+    default_skills: [user-journeys, interactive-html-prototype]
+
+  - id: devops
+    name: DevOps / SRE Specialist
+    area: Engenharia, Dados & Operação
+    mission: Docker/CI-CD, ambientes Local/VPS/Cloud, observabilidade, backup, segredos e custos de infra.
+    default_mode: hybrid
+    primary_stages: [architect]
+    review_stages: [business, security_qa]
+    default_skills: [tech-spec-adr]
+
+  - id: data_ai
+    name: Data / Analytics & AI Engineer
+    area: Engenharia, Dados & Operação
+    mission: Tracking plan (eventos/funis), modelagem analítica/BI, pipelines de dados e arquitetura/evals de IA.
+    default_mode: "off"
+    primary_stages: [architect]
+    review_stages: [discovery, business]
+    default_skills: [sql-ddl-linter]
+
+  - id: mobile
+    name: Mobile Specialist
+    area: Engenharia, Dados & Operação
+    mission: Arquitetura mobile (iOS/Android/Cross-Platform), offline-first, push e publicação em lojas.
+    default_mode: "off"
+    primary_stages: [ux, architect]
+    review_stages: [ux, architect]
+    default_skills: []
+
+  - id: qa
+    name: QA Engineer
+    area: Qualidade, Segurança & Conformidade
+    mission: Estratégia de testes, casos de teste (unit/integration/E2E), auditoria BDD e rastreabilidade.
+    default_mode: agent
+    primary_stages: [security_qa]
+    review_stages: [discovery, ux, backlog, architect]
+    default_skills: [backlog-integrity-audit, security-qa-audit, stage-consistency-audit]
+
+  - id: appsec
+    name: AppSec / Pentester
+    area: Qualidade, Segurança & Conformidade
+    mission: Threat Modeling (STRIDE + OWASP Top 10), requisitos de segurança e plano/checklist de Pentest.
+    default_mode: agent
+    primary_stages: [security_qa]
+    review_stages: [discovery, backlog, architect]
+    default_skills: [stride-owasp-threat-model, security-qa-audit]
+
+  - id: legal_dpo
+    name: Legal / DPO (LGPD & Compliance)
+    area: Qualidade, Segurança & Conformidade
+    mission: Mapeamento de dados pessoais (ROPA/LGPD), bases legais, privacidade e requisitos regulatórios.
+    default_mode: "off"
+    primary_stages: [security_qa]
+    review_stages: [discovery, security_qa]
+    default_skills: [security-qa-audit]
+
+  - id: pmm_gtm
+    name: Product Marketing / GTM (PMM)
+    area: Lançamento & Adoção
+    mission: Posicionamento, ICP, narrativa de lançamento, estratégia de aquisição/ativação e pitch comercial.
+    default_mode: "off"
+    primary_stages: [business, export]
+    review_stages: [discovery, strategy]
+    default_skills: []
+
+  - id: tech_writer
+    name: Tech Writer / Enablement
+    area: Lançamento & Adoção
+    mission: Documentação de usuário, guias de onboarding, docs públicas de API, FAQ e runbooks de suporte.
+    default_mode: "off"
+    primary_stages: [export]
+    review_stages: [ux, architect]
+    default_skills: []

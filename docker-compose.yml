@@ -1,0 +1,59 @@
+services:
+  jarvis:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${JARVIS_PORT:-8765}:8765"
+    environment:
+      - PF_ENGINE_HOST=0.0.0.0
+      - PF_ENGINE_PORT=8765
+      - PF_ENABLE_LOCAL_CLIS=false
+      - PF_DEFAULT_PROVIDER=${PF_DEFAULT_PROVIDER:-api:gemini}
+      - PF_WORKSPACES_DIR=/data/workspaces
+      - JARVIS_AUTH_MODE=${JARVIS_AUTH_MODE:-otp}
+      - JARVIS_ADMIN_EMAIL=${JARVIS_ADMIN_EMAIL:-admin@auronforge.local}
+      - JARVIS_MASTER_SECRET=${JARVIS_MASTER_SECRET:-troque-esta-chave-em-producao}
+      - JARVIS_EXPOSE_DEV_OTP=${JARVIS_EXPOSE_DEV_OTP:-true}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - JARVIS_ULTRON_MODE=${JARVIS_ULTRON_MODE:-auto}
+      - ULTRON_API_URL=${ULTRON_API_URL:-}
+      - JARVIS_ALEXANDRIA_MODE=${JARVIS_ALEXANDRIA_MODE:-auto}
+      - ALEXANDRIA_API_URL=${ALEXANDRIA_API_URL:-}
+      - ALEXANDRIA_API_KEY=${ALEXANDRIA_API_KEY:-}
+      - JARVIS_MINERVA_MODE=${JARVIS_MINERVA_MODE:-auto}
+      - MINERVA_URL=${MINERVA_URL:-http://host.docker.internal:3000}
+      - MINERVA_API_KEY=${MINERVA_API_KEY:-}
+      - DATABASE_URL=${DATABASE_URL:-}
+      - REDIS_URL=${REDIS_URL:-}
+    volumes:
+      - ./workspaces:/data/workspaces
+      - ./skills:/app/skills
+      - ./playbooks:/app/playbooks
+      - ./knowledge:/app/knowledge
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    profiles: ["postgres"]
+    environment:
+      - POSTGRES_DB=jarvis
+      - POSTGRES_USER=jarvis
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-jarvis-dev-pass}
+    ports:
+      - "5432:5432"
+    volumes:
+      - jarvis_pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    profiles: ["postgres"]
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+volumes:
+  jarvis_pgdata:

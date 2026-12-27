@@ -1,0 +1,176 @@
+/* ==========================================================================
+   JARVIS by AuronForge — Design Tokens (CSS Custom Properties)
+   Direction: Hybrid Nexus (Time Híbrido Entrelaçado & Decision Gates)
+   100% compatible with AuronForge institutional palette, Ultron, Minerva & Alexandria
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. AuronForge Parent DNA (Base Palette — 100% compatible)
+     ------------------------------------------------------------------------ */
+  --ink: #101419;
+  --paper: #f5f6f8;
+  --gold: #ffc400;
+  --gold-hover: #ffda59;
+  --action: #006b95;
+  --action-hover: #075675;
+  --muted: #4b586a;
+  --border: #d8dee6;
+
+  /* ------------------------------------------------------------------------
+     2. Jarvis Core Brand Palette (Hybrid Nexus)
+     ------------------------------------------------------------------------ */
+  --jarvis-petrol-950: #082a3a;
+  --jarvis-petrol-900: #0b3a50;
+  --jarvis-petrol-800: #0f4c68;
+  --jarvis-petrol-700: #006b95;
+
+  --jarvis-cyan-50: #eaf8ff;
+  --jarvis-cyan-200: #a9e4ff;
+  --jarvis-cyan-300: #71d1f6;
+  --jarvis-cyan-500: #00a6e2;
+
+  --jarvis-gold-100: #fff6cc;
+  --jarvis-gold-400: #ffda59;
+  --jarvis-gold-500: #ffc400;
+  --jarvis-gold-700: #9a7000;
+
+  /* Neutral Slate / Graphite Scale (shared across AuronForge AI Hub) */
+  --jarvis-neutral-0: #ffffff;
+  --jarvis-neutral-50: #f5f6f8;
+  --jarvis-neutral-100: #ebeef3;
+  --jarvis-neutral-200: #d8dee6;
+  --jarvis-neutral-400: #8b98a8;
+  --jarvis-neutral-500: #647286;
+  --jarvis-neutral-600: #4b586a;
+  --jarvis-neutral-700: #344152;
+  --jarvis-neutral-800: #202c3b;
+  --jarvis-neutral-900: #171e26;
+  --jarvis-neutral-950: #101419;
+
+  /* ------------------------------------------------------------------------
+     3. Semantic Decision Gates & Quality Score (Pipeline de 8 Etapas)
+     ------------------------------------------------------------------------ */
+  /* Approved (Gate aprovado / Score >= 80) */
+  --jarvis-gate-approved: #10b981;
+  --jarvis-gate-approved-soft: rgba(16, 185, 129, 0.14);
+
+  /* Approved with Caveats (Aprovado com ressalvas / Score 50-79) */
+  --jarvis-gate-caveats: #f59e0b;
+  --jarvis-gate-caveats-soft: rgba(245, 158, 11, 0.14);
+
+  /* Needs Revision (Bloqueado no Gate / Score < 50) */
+  --jarvis-gate-revision: #ef4444;
+  --jarvis-gate-revision-soft: rgba(239, 68, 68, 0.14);
+
+  /* Pending / In Progress (Etapa ativa ou aguardando validação humana) */
+  --jarvis-gate-pending: #00a6e2;
+  --jarvis-gate-pending-soft: rgba(0, 166, 226, 0.14);
+
+  /* Skipped (Etapa opcional pulada com skip) */
+  --jarvis-gate-skipped: #647286;
+  --jarvis-gate-skipped-soft: rgba(100, 114, 134, 0.14);
+
+  /* ------------------------------------------------------------------------
+     4. Squad Híbrida (4 Modos de Cadeira) & Motor Misto de Skills
+     ------------------------------------------------------------------------ */
+  /* Agent (IA autônoma especialista) */
+  --jarvis-mode-agent: #006b95;
+  --jarvis-mode-agent-soft: rgba(0, 166, 226, 0.14);
+
+  /* Hybrid (IA + validação humana — assinatura do Jarvis) */
+  --jarvis-mode-hybrid: #9a7000;
+  --jarvis-mode-hybrid-soft: rgba(255, 196, 0, 0.18);
+
+  /* Human (Execução/decisão exclusiva humana) */
+  --jarvis-mode-human: #059669;
+  --jarvis-mode-human-soft: rgba(16, 185, 129, 0.14);
+
+  /* Off (Cadeira desativada no playbook) */
+  --jarvis-mode-off: #647286;
+  --jarvis-mode-off-soft: rgba(100, 114, 134, 0.12);
+
+  /* Skill Runtime (0-token Determinístico vs IA) & Rastreabilidade */
+  --jarvis-skill-deterministic: #10b981;
+  --jarvis-skill-ai: #00a6e2;
+  --jarvis-trace-link: #006b95;
+  --jarvis-trace-link-bg: rgba(0, 107, 149, 0.08);
+  --jarvis-mcp-active: #00a6e2;
+  --jarvis-mcp-active-soft: rgba(0, 166, 226, 0.14);
+
+  /* ------------------------------------------------------------------------
+     5. Typography & Rhythm
+     ------------------------------------------------------------------------ */
+  --jarvis-font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --jarvis-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --jarvis-tracking-display: -0.045em;
+  --jarvis-tracking-heading: -0.03em;
+  --jarvis-tracking-eyebrow: 0.08em;
+  --jarvis-measure-editorial: 72ch;
+
+  --jarvis-radius-sm: 6px;
+  --jarvis-radius-md: 10px;
+  --jarvis-radius-lg: 14px;
+  --jarvis-radius-pill: 9999px;
+
+  --jarvis-grid-size: 44px;
+
+  /* ------------------------------------------------------------------------
+     6. Default Theme: Light Mode (Documentação, Exports & Revisão Editorial)
+     ------------------------------------------------------------------------ */
+  --jarvis-bg: var(--jarvis-neutral-50);
+  --jarvis-surface: var(--jarvis-neutral-0);
+  --jarvis-surface-elevated: var(--jarvis-neutral-100);
+  --jarvis-text: var(--jarvis-neutral-950);
+  --jarvis-text-secondary: var(--jarvis-neutral-600);
+  --jarvis-text-muted: var(--jarvis-neutral-500);
+  --jarvis-border: var(--jarvis-neutral-200);
+  --jarvis-border-strong: var(--jarvis-neutral-400);
+  --jarvis-accent: var(--jarvis-petrol-700);
+  --jarvis-accent-hover: var(--action-hover);
+  --jarvis-accent-soft: var(--jarvis-cyan-50);
+  --jarvis-brand-highlight: var(--jarvis-gold-500);
+  --jarvis-shadow-sm: 0 1px 2px rgba(16, 20, 25, 0.06);
+  --jarvis-shadow-md: 0 8px 24px rgba(16, 20, 25, 0.08);
+}
+
+/* --------------------------------------------------------------------------
+   7. Dark Mode (War Room, Web UI Principal, CLI & Grafo de Rastreabilidade)
+   -------------------------------------------------------------------------- */
+[data-theme="dark"],
+.dark {
+  --jarvis-bg: var(--jarvis-neutral-950);
+  --jarvis-surface: var(--jarvis-neutral-900);
+  --jarvis-surface-elevated: var(--jarvis-neutral-800);
+  --jarvis-text: var(--jarvis-neutral-50);
+  --jarvis-text-secondary: #b8c2ce;
+  --jarvis-text-muted: var(--jarvis-neutral-400);
+  --jarvis-border: var(--jarvis-neutral-700);
+  --jarvis-border-strong: var(--jarvis-neutral-500);
+  --jarvis-accent: var(--jarvis-cyan-300);
+  --jarvis-accent-hover: var(--jarvis-cyan-200);
+  --jarvis-accent-soft: rgba(0, 166, 226, 0.16);
+  --jarvis-brand-highlight: var(--jarvis-gold-500);
+
+  /* High-contrast Dark adjustments for Squad Modes & Traceability */
+  --jarvis-mode-agent: #71d1f6;
+  --jarvis-mode-hybrid: #ffc400;
+  --jarvis-mode-human: #34d399;
+  --jarvis-mode-off: #8b98a8;
+  --jarvis-trace-link: #71d1f6;
+  --jarvis-trace-link-bg: rgba(113, 209, 246, 0.12);
+
+  --jarvis-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --jarvis-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   8. Blueprint Grid Utility (AuronForge DNA — War Room, Pipeline & Heroes)
+   -------------------------------------------------------------------------- */
+.jarvis-blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(113, 209, 246, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(113, 209, 246, 0.06) 1px, transparent 1px);
+  background-size: var(--jarvis-grid-size) var(--jarvis-grid-size);
+}

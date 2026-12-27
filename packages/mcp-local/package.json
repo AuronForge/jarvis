@@ -1,0 +1,16 @@
+{
+  "name": "@productforge/mcp-local",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Jarvis Hybrid Squad Local MCP Server (stdio bridge to Core Engine /api/mcp)",
+  "bin": {
+    "jarvis-mcp": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

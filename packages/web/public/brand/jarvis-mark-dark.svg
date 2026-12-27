@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="Jarvis Hybrid Nexus Mark (Dark)">
+  <!-- Loop A: AI Specialists (Sky Cyan & Electric Cyan) -->
+  <path d="M 61.53 21.93 L 51.27 11.67 L 42.79 11.67 L 11.67 42.79 L 11.67 51.27 L 52.33 91.93 L 61.53 82.74 L 25.82 47.03 L 47.03 25.82 L 52.33 31.12 Z" fill="#71D1F6" />
+  <path d="M 66.47 106.07 L 76.73 116.33 L 85.21 116.33 L 116.33 85.21 L 116.33 76.73 L 75.67 36.07 L 66.47 45.26 L 102.18 80.97 L 80.97 102.18 L 75.67 96.88 Z" fill="#00A6E2" />
+
+  <!-- Loop B: Human & Engineering (Action Blue & Petrol 800) -->
+  <path d="M 106.07 61.53 L 116.33 51.27 L 116.33 42.79 L 85.21 11.67 L 76.73 11.67 L 36.07 52.33 L 45.26 61.53 L 80.97 25.82 L 102.18 47.03 L 96.88 52.33 Z" fill="#006B95" />
+  <path d="M 21.93 66.47 L 11.67 76.73 L 11.67 85.21 L 42.79 116.33 L 51.27 116.33 L 91.93 75.67 L 82.74 66.47 L 47.03 102.18 L 25.82 80.97 L 31.12 75.67 Z" fill="#0F4C68" />
+
+  <!-- Central Human-in-the-Loop Decision Gate Core (AuronForge Gold) -->
+  <path d="M 64 47.74 L 80.26 64 L 64 80.26 L 47.74 64 Z" fill="#FFC400" />
+</svg>

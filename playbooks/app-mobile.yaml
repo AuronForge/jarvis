@@ -1,0 +1,23 @@
+id: app-mobile
+name: App Mobile (iOS / Android)
+description: Squad focada em experiência mobile, offline-first, push notifications, APIs enxutas e publicação nas lojas.
+recommended_skip_stages: []
+discovery_hints:
+  - Validar necessidade de modo offline, permissões nativas (câmera/GPS/biometria) e lojas App Store/Play Store.
+seat_modes:
+  pm: agent
+  po: agent
+  designer: agent
+  business_finops: hybrid
+  pmo: agent
+  architect: hybrid
+  backend: hybrid
+  frontend: "off"
+  devops: hybrid
+  data_ai: agent
+  mobile: agent
+  qa: agent
+  appsec: agent
+  legal_dpo: agent
+  pmm_gtm: "off"
+  tech_writer: "off"

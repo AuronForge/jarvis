@@ -1,0 +1,17 @@
+# Configuração global ou por projeto (.productforge/config.yaml)
+default_provider: cli:claude
+fallback_provider: api:gemini
+
+# Override opcional de provedor/modelo por etapa do pipeline
+stage_providers:
+  discovery: cli:claude
+  strategy: cli:gemini
+  backlog: api:gemini
+  architect: cli:codex
+  advisor: cli:claude
+
+# Overrides opcionais de modelo por provedor
+models:
+  api:gemini: gemini-2.5-flash
+  api:openai: gpt-4o-mini
+  api:anthropic: claude-3-5-sonnet-latest

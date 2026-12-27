@@ -1,0 +1,60 @@
+/* ==========================================================================
+   JARVIS by AuronForge — Tailwind CSS v4 Theme Extension
+   Import after `@import "tailwindcss";` and `@import "./jarvis-tokens.css";`
+   ========================================================================== */
+
+@theme {
+  /* Fonts */
+  --font-sans: var(--jarvis-font-sans);
+  --font-mono: var(--jarvis-font-mono);
+
+  /* AuronForge Parent & Jarvis Core Colors */
+  --color-ink: #101419;
+  --color-paper: #f5f6f8;
+  --color-forge-gold: #ffc400;
+  --color-forge-gold-hover: #ffda59;
+  --color-forge-gold-deep: #9a7000;
+
+  --color-petrol-950: #082a3a;
+  --color-petrol-900: #0b3a50;
+  --color-petrol-800: #0f4c68;
+  --color-petrol-700: #006b95;
+
+  --color-jarvis-50: #eaf8ff;
+  --color-jarvis-200: #a9e4ff;
+  --color-jarvis-300: #71d1f6;
+  --color-jarvis-500: #00a6e2;
+
+  /* Semantic Surface & Text Colors (theme-aware) */
+  --color-bg: var(--jarvis-bg);
+  --color-surface: var(--jarvis-surface);
+  --color-surface-elevated: var(--jarvis-surface-elevated);
+  --color-foreground: var(--jarvis-text);
+  --color-foreground-secondary: var(--jarvis-text-secondary);
+  --color-foreground-muted: var(--jarvis-text-muted);
+  --color-line: var(--jarvis-border);
+  --color-accent: var(--jarvis-accent);
+  --color-accent-soft: var(--jarvis-accent-soft);
+
+  /* Decision Gate & Quality Score Semantics */
+  --color-gate-approved: #10b981;
+  --color-gate-caveats: #f59e0b;
+  --color-gate-revision: #ef4444;
+  --color-gate-pending: #00a6e2;
+  --color-gate-skipped: #647286;
+
+  /* Squad Híbrida Modes & Skill Engine (theme-aware) */
+  --color-mode-agent: var(--jarvis-mode-agent);
+  --color-mode-hybrid: var(--jarvis-mode-hybrid);
+  --color-mode-human: var(--jarvis-mode-human);
+  --color-mode-off: var(--jarvis-mode-off);
+  --color-skill-deterministic: #10b981;
+  --color-skill-ai: #00a6e2;
+  --color-trace-link: var(--jarvis-trace-link);
+  --color-mcp-active: #00a6e2;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}

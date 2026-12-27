@@ -1,0 +1,20 @@
+{
+  "name": "@productforge/cli",
+  "version": "1.0.0",
+  "type": "module",
+  "bin": {
+    "jarvis": "./dist/index.js",
+    "pf": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@productforge/shared": "*",
+    "commander": "^12.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}
