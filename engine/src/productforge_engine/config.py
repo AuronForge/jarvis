@@ -65,11 +65,12 @@ class EngineSettings(BaseModel):
     minerva_url: str | None = Field(default="http://localhost:3000")
     minerva_api_key: str | None = Field(default=None)
 
-    # Onda 4: Auth (local | otp), Team & BYOK Master Secret
+    # Onda 4: Auth (local | otp), Team, MCP API Key & BYOK Master Secret
     auth_mode: str = Field(default="local")
     admin_email: str = Field(default="admin@auronforge.local")
     master_secret: str = Field(default="jarvis-local-dev-master-secret-change-in-prod")
     expose_dev_otp: bool = Field(default=True)
+    mcp_api_key: str | None = Field(default=None)
 
     @classmethod
     def from_env(cls, base_dir: Path | None = None) -> "EngineSettings":
@@ -117,6 +118,7 @@ class EngineSettings(BaseModel):
             admin_email=os.getenv("JARVIS_ADMIN_EMAIL", "admin@auronforge.local"),
             master_secret=os.getenv("JARVIS_MASTER_SECRET", "jarvis-local-dev-master-secret-change-in-prod"),
             expose_dev_otp=os.getenv("JARVIS_EXPOSE_DEV_OTP", "true").lower() in ("1", "true", "yes"),
+            mcp_api_key=os.getenv("JARVIS_MCP_API_KEY") or None,
         )
 
     def default_provider_config(self) -> ProjectProviderConfig:

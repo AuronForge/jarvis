@@ -15,6 +15,7 @@ services:
       - JARVIS_ADMIN_EMAIL=${JARVIS_ADMIN_EMAIL:-admin@auronforge.local}
       - JARVIS_MASTER_SECRET=${JARVIS_MASTER_SECRET:-troque-esta-chave-em-producao}
       - JARVIS_EXPOSE_DEV_OTP=${JARVIS_EXPOSE_DEV_OTP:-true}
+      - JARVIS_MCP_API_KEY=${JARVIS_MCP_API_KEY:-}
       - GEMINI_API_KEY=${GEMINI_API_KEY:-}
       - OPENAI_API_KEY=${OPENAI_API_KEY:-}
       - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}

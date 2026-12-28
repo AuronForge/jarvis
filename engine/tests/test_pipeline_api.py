@@ -572,3 +572,74 @@ def test_context_hub_byok_vision_audio_and_sse_events(tmp_path: Path, monkeypatc
     assert "gate_ready" in captured_types
 
 
+def test_jarvis_mcp_auth_enforcement(tmp_path: Path) -> None:
+    # 1. Local mode (default) allows MCP without auth
+    local_client = TestClient(create_app(_make_settings(tmp_path / "local")))
+    assert local_client.get("/api/mcp").json()["auth_required"] is False
+    ok_local = local_client.post("/api/mcp", json={"jsonrpc": "2.0", "id": 1, "method": "ping"})
+    assert ok_local.status_code == 200
+
+    # 2. OTP + static MCP API Key mode enforces 401 when unauthenticated, accepts OTP Bearer or X-API-Key
+    sec_settings = EngineSettings(
+        workspaces_dir=tmp_path / "secure" / "workspaces",
+        skills_dir=REPO_ROOT / "skills",
+        playbooks_dir=REPO_ROOT / "playbooks",
+        knowledge_dir=REPO_ROOT / "knowledge",
+        default_provider="mock:demo",
+        enable_local_clis=False,
+        auth_mode="otp",
+        master_secret="mcp-auth-test-secret",
+        expose_dev_otp=True,
+        mcp_api_key="jarvis-mcp-secret-key-999",
+        minerva_mode="disabled",
+        ultron_mode="disabled",
+    )
+    sec_client = TestClient(create_app(sec_settings))
+    assert sec_client.get("/api/mcp").json()["auth_required"] is True
+
+    # Missing or wrong token -> 401
+    assert sec_client.post("/api/mcp", json={"jsonrpc": "2.0", "id": 1, "method": "ping"}).status_code == 401
+    assert (
+        sec_client.post(
+            "/api/jsonrpc",
+            json={"jsonrpc": "2.0", "id": 1, "method": "ping"},
+            headers={"Authorization": "Bearer wrong-key"},
+        ).status_code
+        == 401
+    )
+
+    # Static MCP key via Bearer or X-API-Key -> 200
+    assert (
+        sec_client.post(
+            "/api/mcp",
+            json={"jsonrpc": "2.0", "id": 2, "method": "ping"},
+            headers={"Authorization": "Bearer jarvis-mcp-secret-key-999"},
+        ).status_code
+        == 200
+    )
+    assert (
+        sec_client.post(
+            "/api/jsonrpc",
+            json={"jsonrpc": "2.0", "id": 3, "method": "ping"},
+            headers={"X-API-Key": "jarvis-mcp-secret-key-999"},
+        ).status_code
+        == 200
+    )
+
+    # Valid OTP Bearer token -> 200
+    ch = sec_client.post("/api/auth/request-otp", json={"email": "colega@jarvis.local"}).json()
+    tok = sec_client.post(
+        "/api/auth/verify-otp",
+        json={"email": "colega@jarvis.local", "code": ch["dev_otp_preview"]},
+    ).json()["token"]
+    assert (
+        sec_client.post(
+            "/api/mcp",
+            json={"jsonrpc": "2.0", "id": 4, "method": "ping"},
+            headers={"Authorization": f"Bearer {tok}"},
+        ).status_code
+        == 200
+    )
+
+
+

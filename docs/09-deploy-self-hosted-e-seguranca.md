@@ -43,6 +43,7 @@ Baseado em [.env.example](../.env.example) e [config.py](../engine/src/productfo
 | `JARVIS_ADMIN_EMAIL` | `admin@auronforge.local` | E-mail do primeiro `owner` em modo `otp`. |
 | `JARVIS_MASTER_SECRET` | *(dev default)* | **Obrigatório trocar em produção!** Assina tokens HMAC e deriva chaves do Cofre BYOK. |
 | `JARVIS_EXPOSE_DEV_OTP` | `true` | Em dev, retorna `dev_otp_preview` na resposta de `/api/auth/request-otp`. **Defina `false` em produção.** |
+| `JARVIS_MCP_API_KEY` | *(vazio)* | Chave estática opcional para autenticar clientes MCP (`Authorization: Bearer` ou `X-API-Key`). Em modo `otp`, tokens Bearer OTP também são aceitos. |
 | `GEMINI_API_KEY` / `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` | *(vazio)* | Chaves de API opcionais (também podem ser cadastradas via BYOK na Web UI). |
 | `PF_GEMINI_MODEL` / `PF_OPENAI_MODEL` / `PF_ANTHROPIC_MODEL` | `gemini-2.5-flash` / `gpt-4o-mini` / `claude-3-5-sonnet-latest` | Modelos padrão por provedor de API. |
 | `JARVIS_ULTRON_MODE` / `ULTRON_API_URL` | `auto` / *(vazio)* | Controle da bridge com o Ultron (`auto`, `enabled`, `disabled`). |

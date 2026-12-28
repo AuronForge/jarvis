@@ -14,7 +14,8 @@ flowchart LR
 ```
 
 - **Modo Local (`stdio`):** [packages/mcp-local/src/index.ts](../packages/mcp-local/src/index.ts) — sobe ou conecta automaticamente ao Core Engine Python local (e encerra o processo filho ao fechar o cliente). Zero poluição em `stdout` (diagnósticos vão exclusivamente para `stderr`).
-- **Modo Remoto (Streamable HTTP):** `GET /api/mcp` (descoberta) e `POST /api/mcp` (JSON-RPC 2.0, com `202 Accepted` para notificações como `notifications/initialized`). Também exposto no alias `POST /api/jsonrpc` para compatibilidade com proxies/filtros locais.
+- **Modo Remoto (Streamable HTTP):** `GET /api/mcp` (descoberta, incluindo `auth_required`) e `POST /api/mcp` (JSON-RPC 2.0, com `202 Accepted` para notificações como `notifications/initialized`). Também exposto no alias `POST /api/jsonrpc` para compatibilidade com proxies/filtros locais.
+- **Segurança no MCP Remoto:** em uso local (`JARVIS_AUTH_MODE=local` sem `JARVIS_MCP_API_KEY`), funciona sem login. Em modo `JARVIS_AUTH_MODE=otp` ou quando `JARVIS_MCP_API_KEY` está configurada, `POST /api/mcp` e `POST /api/jsonrpc` exigem `Authorization: Bearer <token-ou-mcp-key>` ou `X-API-Key: <mcp-key>` (caso contrário retornam `401 Unauthorized`).
 
 ---
 

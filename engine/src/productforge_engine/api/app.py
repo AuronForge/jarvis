@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import hmac
 import json
 import sys
 from typing import Any
@@ -820,12 +821,28 @@ def create_app(settings: EngineSettings | None = None) -> FastAPI:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     # --- Hybrid MCP Remote Endpoint (Streamable HTTP / JSON-RPC 2.0) ---
+    def _enforce_mcp_auth(authorization: str | None, x_api_key: str | None) -> None:
+        if cfg.auth_mode != "otp" and not cfg.mcp_api_key:
+            return
+        bearer = _extract_bearer(authorization)
+        candidate_key = x_api_key.strip() if x_api_key else bearer
+        if cfg.mcp_api_key and candidate_key and hmac.compare_digest(candidate_key, cfg.mcp_api_key):
+            return
+        if cfg.auth_mode == "otp" and bearer:
+            _actor(authorization)
+            return
+        raise HTTPException(
+            status_code=401,
+            detail="Autenticação obrigatória no MCP. Envie Authorization: Bearer <token> ou X-API-Key.",
+        )
+
     @api.get("/api/mcp")
     async def mcp_info() -> dict[str, Any]:
         return {
             "name": "jarvis",
-            "version": "1.0.0",
+            "version": __version__,
             "transport": "streamable-http",
+            "auth_required": bool(cfg.auth_mode == "otp" or cfg.mcp_api_key),
             "tools_count": len(mcp_server.tool_definitions()),
             "resources_count": len(mcp_server.resource_definitions()),
             "tools": [t["name"] for t in mcp_server.tool_definitions()],
@@ -834,7 +851,12 @@ def create_app(settings: EngineSettings | None = None) -> FastAPI:
 
     @api.post("/api/mcp")
     @api.post("/api/jsonrpc")
-    async def mcp_rpc(body: dict[str, Any]) -> Response:
+    async def mcp_rpc(
+        body: dict[str, Any],
+        authorization: str | None = Header(default=None),
+        x_api_key: str | None = Header(default=None, alias="X-API-Key"),
+    ) -> Response:
+        _enforce_mcp_auth(authorization, x_api_key)
         reply = await mcp_server.handle_jsonrpc(body)
         if reply is None:
             return Response(status_code=202)
