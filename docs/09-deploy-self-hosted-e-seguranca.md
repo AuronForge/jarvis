@@ -13,7 +13,7 @@ Arquivos prontos na raiz do repositório: [Dockerfile](../Dockerfile) (build mul
 cp .env.example .env
 
 # 2. Edite .env definindo JARVIS_MASTER_SECRET forte, JARVIS_AUTH_MODE=otp e chaves/bridges
-# 3. Suba o Jarvis completo (Web UI + Core Engine + MCP Remoto em :8765)
+# 3. Suba o Jarvis completo (Web UI + Core Engine + MCP Remoto em :4304)
 docker compose up -d --build
 ```
 
@@ -33,7 +33,7 @@ Baseado em [.env.example](../.env.example) e [config.py](../engine/src/productfo
 
 | Variável | Padrão | Descrição |
 |---|---|---|
-| `PF_ENGINE_HOST` / `PF_ENGINE_PORT` | `127.0.0.1` / `8765` | Host e porta do Core Engine (`0.0.0.0` em Docker). |
+| `PF_ENGINE_HOST` / `PF_ENGINE_PORT` | `127.0.0.1` / `4304` | Host e porta do Core Engine (`0.0.0.0` em Docker). |
 | `PF_DEFAULT_PROVIDER` | `cli:claude` | Provedor padrão (`cli:claude`, `cli:gemini`, `cli:codex`, `api:gemini`, `api:openai`, `api:anthropic`, `mock:demo`). |
 | `PF_FALLBACK_PROVIDER` | *(vazio)* | Provedor de contingência caso o primário falhe. |
 | `PF_ENABLE_LOCAL_CLIS` | `true` | Habilita detecção de CLIs locais (`false` em containers Docker). |

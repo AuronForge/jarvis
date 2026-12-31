@@ -599,7 +599,7 @@ program
 program
   .command("mcp-config")
   .description("Exibe os snippets prontos de configuração do Jarvis MCP (Local stdio e Remoto /api/mcp)")
-  .option("-u, --url <url>", "URL base do Jarvis Remoto/Self-Hosted", "http://127.0.0.1:8765")
+  .option("-u, --url <url>", "URL base do Jarvis Remoto/Self-Hosted", "http://127.0.0.1:4304")
   .option("--json", "Imprime apenas o bloco JSON do mcpServers (stdio)")
   .action((opts: { url: string; json?: boolean }) => {
     const repoRoot = path.resolve(__dirname, "..", "..", "..");
@@ -643,7 +643,7 @@ program
 program
   .command("ui")
   .description("Inicia o Jarvis Core Engine e abre a Web UI local")
-  .option("-p, --port <port>", "Porta local", "8765")
+  .option("-p, --port <port>", "Porta local", "4304")
   .option("--no-open", "Não abrir automaticamente o navegador")
   .action(async (opts: { port: string; open: boolean }) => {
     const managed = await ensureEngineRunning(Number(opts.port));

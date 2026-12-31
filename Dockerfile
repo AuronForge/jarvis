@@ -21,7 +21,7 @@ COPY knowledge ./knowledge
 COPY --from=web-builder /app/packages/web/dist ./packages/web/dist
 
 ENV PF_ENGINE_HOST=0.0.0.0 \
-    PF_ENGINE_PORT=8765 \
+    PF_ENGINE_PORT=4304 \
     PF_ENABLE_LOCAL_CLIS=false \
     PF_WORKSPACES_DIR=/data/workspaces \
     JARVIS_SKILLS_DIR=/app/skills \
@@ -29,9 +29,9 @@ ENV PF_ENGINE_HOST=0.0.0.0 \
     JARVIS_KNOWLEDGE_DIR=/app/knowledge
 
 VOLUME ["/data/workspaces"]
-EXPOSE 8765
+EXPOSE 4304
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-  CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/api/health')"
+  CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:4304/api/health')"
 
-CMD ["uvicorn", "productforge_engine.api.app:app", "--host", "0.0.0.0", "--port", "8765"]
+CMD ["uvicorn", "productforge_engine.api.app:app", "--host", "0.0.0.0", "--port", "4304"]

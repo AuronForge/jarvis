@@ -84,7 +84,7 @@ Você pode conduzir todo o fluxo pela **Web UI** (`jarvis ui`) ou pelo **CLI**:
 jarvis ui
 ```
 
-Isso sobe o Core Engine automaticamente em `http://127.0.0.1:8765` e abre o painel completo no navegador.
+Isso sobe o Core Engine automaticamente em `http://127.0.0.1:4304` e abre o painel completo no navegador.
 
 ### Opção B — Pelo Terminal (CLI)
 

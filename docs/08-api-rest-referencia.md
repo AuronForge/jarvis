@@ -1,6 +1,6 @@
 # 08 — Referência da API REST + SSE do Core Engine
 
-O Core Engine ([engine/src/productforge_engine/api/app.py](../engine/src/productforge_engine/api/app.py)) roda em FastAPI (padrão `http://127.0.0.1:8765`) e também expõe documentação interativa OpenAPI/Swagger automática em **`/docs`** quando o servidor está no ar.
+O Core Engine ([engine/src/productforge_engine/api/app.py](../engine/src/productforge_engine/api/app.py)) roda em FastAPI (padrão `http://127.0.0.1:4304`) e também expõe documentação interativa OpenAPI/Swagger automática em **`/docs`** quando o servidor está no ar.
 
 ---
 

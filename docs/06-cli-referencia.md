@@ -1,6 +1,6 @@
 # 06 — Referência Completa do CLI (`jarvis` / `pf`)
 
-O CLI do Jarvis (`packages/cli`) gerencia automaticamente o ciclo de vida do Core Engine Python: se o servidor já estiver rodando em `http://127.0.0.1:8765`, ele se conecta a ele; caso contrário, sobe o Core Engine sob demanda e o encerra ao terminar o comando.
+O CLI do Jarvis (`packages/cli`) gerencia automaticamente o ciclo de vida do Core Engine Python: se o servidor já estiver rodando em `http://127.0.0.1:4304`, ele se conecta a ele; caso contrário, sobe o Core Engine sob demanda e o encerra ao terminar o comando.
 
 > **Nota (Windows PowerShell):** caso a ExecutionPolicy bloqueie `jarvis.ps1`, invoque `jarvis.cmd` (ou `pf.cmd`).
 
@@ -16,7 +16,7 @@ O CLI do Jarvis (`packages/cli`) gerencia automaticamente o ciclo de vida do Cor
 | `jarvis playbooks` | Lista os **5 playbooks prontos** de Squad. | `jarvis playbooks` |
 | `jarvis lessons` | Lista a memória cross-project de **Lições Aprendidas** (`[LESSON-XX]`). | `jarvis lessons` |
 | `jarvis mcp-config` | Imprime snippets prontos para conectar o **Jarvis Hybrid MCP** (`stdio` e `/api/mcp`). Opções: `-u, --url <url>`, `--json`. | `jarvis mcp-config --json` |
-| `jarvis ui` | Inicia o Core Engine e abre a Web UI local. Opções: `-p, --port <port>` (padrão `8765`), `--no-open`. | `jarvis ui --port 8765` |
+| `jarvis ui` | Inicia o Core Engine e abre a Web UI local. Opções: `-p, --port <port>` (padrão `4304`), `--no-open`. | `jarvis ui --port 4304` |
 
 ---
 

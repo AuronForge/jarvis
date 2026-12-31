@@ -6,5 +6,5 @@ COPY src ./src
 
 RUN pip install --no-cache-dir .
 
-EXPOSE 8765
-CMD ["uvicorn", "productforge_engine.api.app:app", "--host", "0.0.0.0", "--port", "8765"]
+EXPOSE 4304
+CMD ["uvicorn", "productforge_engine.api.app:app", "--host", "0.0.0.0", "--port", "4304"]

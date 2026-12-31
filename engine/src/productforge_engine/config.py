@@ -39,7 +39,7 @@ class EngineSettings(BaseModel):
     """Runtime settings for Jarvis Engine and optional external bridges."""
 
     host: str = Field(default="127.0.0.1")
-    port: int = Field(default=8765)
+    port: int = Field(default=4304)
     workspaces_dir: Path = Field(default_factory=lambda: Path("./workspaces"))
     skills_dir: Path = Field(default_factory=lambda: Path("./skills"))
     playbooks_dir: Path = Field(default_factory=lambda: Path("./playbooks"))
@@ -91,7 +91,7 @@ class EngineSettings(BaseModel):
 
         return cls(
             host=os.getenv("PF_ENGINE_HOST", "127.0.0.1"),
-            port=int(os.getenv("PF_ENGINE_PORT", "8765")),
+            port=int(os.getenv("PF_ENGINE_PORT", "4304")),
             workspaces_dir=_resolve_dir("PF_WORKSPACES_DIR", "workspaces"),
             skills_dir=_resolve_dir("JARVIS_SKILLS_DIR", "skills"),
             playbooks_dir=_resolve_dir("JARVIS_PLAYBOOKS_DIR", "playbooks"),

@@ -55,7 +55,7 @@ async function isHealthy(baseUrl: string): Promise<boolean> {
 
 export async function ensureEngineRunning(portOverride?: number): Promise<ManagedEngine> {
   const host = process.env.PF_ENGINE_HOST || "127.0.0.1";
-  const port = portOverride || Number(process.env.PF_ENGINE_PORT || "8765");
+  const port = portOverride || Number(process.env.PF_ENGINE_PORT || "4304");
   const baseUrl = `http://${host}:${port}`;
 
   if (await isHealthy(baseUrl)) {

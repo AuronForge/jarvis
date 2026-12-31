@@ -4,10 +4,10 @@ services:
       context: .
       dockerfile: Dockerfile
     ports:
-      - "${JARVIS_PORT:-8765}:8765"
+      - "${JARVIS_PORT:-4304}:4304"
     environment:
       - PF_ENGINE_HOST=0.0.0.0
-      - PF_ENGINE_PORT=8765
+      - PF_ENGINE_PORT=4304
       - PF_ENABLE_LOCAL_CLIS=false
       - PF_DEFAULT_PROVIDER=${PF_DEFAULT_PROVIDER:-api:gemini}
       - PF_WORKSPACES_DIR=/data/workspaces

@@ -67,7 +67,7 @@ jarvis mcp-config
 {
   "mcpServers": {
     "jarvis-remote": {
-      "url": "http://127.0.0.1:8765/api/mcp"
+      "url": "http://127.0.0.1:4304/api/mcp"
     }
   }
 }

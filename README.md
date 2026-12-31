@@ -32,7 +32,7 @@ Monte times combinando humanos e até **16 papéis especialistas** com **Skills 
 # 1. Verificar ambiente, 16 papéis, 14 skills, CLIs locais e bridges
 jarvis doctor
 
-# 2. Abrir a Web UI local (sobe o Core Engine automaticamente em http://127.0.0.1:8765)
+# 2. Abrir a Web UI local (sobe o Core Engine automaticamente em http://127.0.0.1:4304)
 jarvis ui
 
 # 3. Gerar configuração pronta do MCP para Antigravity, Claude Code, Gemini CLI ou Codex

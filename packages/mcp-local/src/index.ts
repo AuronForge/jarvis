@@ -78,7 +78,7 @@ async function connectOrSpawnEngine(): Promise<ManagedEngine> {
   }
 
   const host = process.env.PF_ENGINE_HOST || "127.0.0.1";
-  const port = Number(process.env.PF_ENGINE_PORT || "8765");
+  const port = Number(process.env.PF_ENGINE_PORT || "4304");
   const baseUrl = `http://${host}:${port}`;
 
   if (await isHealthy(baseUrl)) {
