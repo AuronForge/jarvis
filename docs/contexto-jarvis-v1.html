@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jarvis v1.0.0 — Contexto Executivo & Técnico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --surface: #ffffff;
+      --elevated: #ebeef3;
+      --text: #101419;
+      --text-2: #4b586a;
+      --muted: #647286;
+      --border: #d8dee6;
+      --petrol-950: #082a3a;
+      --petrol-900: #0b3a50;
+      --petrol-700: #006b95;
+      --cyan-500: #00a6e2;
+      --cyan-300: #71d1f6;
+      --cyan-soft: rgba(0, 166, 226, 0.12);
+      --gold: #ffc400;
+      --gold-text: #9a7000;
+      --gold-soft: rgba(255, 196, 0, 0.18);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --accent: #006b95;
+      --grid-line: rgba(0, 107, 149, 0.06);
+      --shadow: 0 8px 28px rgba(16, 20, 25, 0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #101419;
+      --surface: #171e26;
+      --elevated: #202c3b;
+      --text: #f5f6f8;
+      --text-2: #b8c2ce;
+      --muted: #8b98a8;
+      --border: #344152;
+      --gold-text: #ffc400;
+      --accent: #71d1f6;
+      --grid-line: rgba(113, 209, 246, 0.06);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .blueprint {
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+
+    /* Top Bar */
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 28px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-title { font-size: 20px; font-weight: 800; letter-spacing: -0.03em; }
+    .brand-sub { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+    .dot-gold { width: 7px; height: 7px; border-radius: 999px; background: var(--gold); display: inline-block; }
+    .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text-2);
+    }
+    .pill-ok { border-color: rgba(16,185,129,0.45); background: var(--green-soft); color: var(--green); }
+    .pill-gold { border-color: rgba(255,196,0,0.5); background: var(--gold-soft); color: var(--gold-text); }
+    .pill-cyan { border-color: rgba(0,166,226,0.45); background: var(--cyan-soft); color: var(--accent); }
+    .btn-theme {
+      cursor: pointer; padding: 6px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 12px; font-weight: 600;
+      transition: border-color 0.2s;
+    }
+    .btn-theme:hover { border-color: var(--cyan-500); }
+
+    /* Hero */
+    .hero {
+      border: 1px solid var(--border); border-radius: 16px; padding: 32px 28px;
+      background: linear-gradient(135deg, var(--surface) 0%, var(--elevated) 100%);
+      box-shadow: var(--shadow); margin-bottom: 24px; position: relative; overflow: hidden;
+    }
+    .hero::after {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--petrol-700), var(--cyan-500), var(--gold));
+    }
+    .eyebrow {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 8px;
+    }
+    .hero h1 { font-size: clamp(24px, 4vw, 34px); font-weight: 800; letter-spacing: -0.035em; margin-bottom: 10px; }
+    .hero p { color: var(--text-2); max-width: 74ch; font-size: 15px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .hero-meta a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .hero-meta a:hover { text-decoration: underline; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 12px; margin-bottom: 28px;
+    }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; box-shadow: var(--shadow);
+    }
+    .kpi-val { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; color: var(--accent); }
+    .kpi.gold .kpi-val { color: var(--gold-text); }
+    .kpi.green .kpi-val { color: var(--green); }
+    .kpi-lbl { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-top: 2px; }
+    .kpi-sub { font-size: 11px; color: var(--text-2); margin-top: 4px; }
+
+    /* Section */
+    section { margin-bottom: 30px; }
+    .sec-head {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 8px; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+    }
+    .sec-head h2 { font-size: 19px; font-weight: 700; letter-spacing: -0.025em; }
+    .sec-head span { font-size: 12px; color: var(--muted); }
+
+    /* Cards & Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; transition: border-color 0.2s;
+    }
+    .card:hover { border-color: var(--cyan-500); }
+    .card h3 { font-size: 14px; font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .card p, .card li { font-size: 13px; color: var(--text-2); }
+    .card ul { padding-left: 16px; margin-top: 6px; display: grid; gap: 4px; }
+
+    /* Tabs */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab-btn {
+      cursor: pointer; padding: 7px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text-2); font-size: 12px; font-weight: 600;
+      transition: all 0.18s;
+    }
+    .tab-btn.active { background: var(--petrol-700); border-color: var(--cyan-300); color: #f5f6f8; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Pipeline chips */
+    .pipe-step {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+      position: relative;
+    }
+    .pipe-num {
+      font-size: 11px; font-weight: 700; color: var(--accent); margin-bottom: 4px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .pipe-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .pipe-desc { font-size: 12px; color: var(--text-2); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--elevated); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+
+    /* Badges */
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 600;
+      font-family: "JetBrains Mono", monospace;
+    }
+    .b-agent { background: var(--cyan-soft); color: var(--accent); border: 1px solid rgba(0,166,226,0.4); }
+    .b-hybrid { background: var(--gold-soft); color: var(--gold-text); border: 1px solid rgba(255,196,0,0.5); }
+    .b-human { background: var(--green-soft); color: var(--green); border: 1px solid rgba(16,185,129,0.45); }
+    .b-off { background: var(--elevated); color: var(--muted); border: 1px solid var(--border); }
+
+    /* Footer */
+    footer {
+      margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+      font-size: 12px; color: var(--muted);
+    }
+  </style>
+</head>
+<body class="blueprint">
+  <div class="container">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <svg width="40" height="40" viewBox="0 0 64 64" fill="none" aria-label="Jarvis Hybrid Nexus">
+          <rect width="64" height="64" rx="14" fill="#0B3A50"/>
+          <path d="M22 14L42 34L32 44L12 24L22 14Z" stroke="#71D1F6" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M42 14L52 24L32 44L22 34L42 14Z" stroke="#00A6E2" stroke-width="5" stroke-linejoin="round"/>
+          <rect x="27.5" y="27.5" width="9" height="9" transform="rotate(45 32 32)" fill="#FFC400"/>
+        </svg>
+        <div>
+          <div class="brand-title">Jarvis <span class="mono" style="font-size:12px;color:var(--accent);font-weight:600;">v1.0.0</span></div>
+          <div class="brand-sub">Time de Criação Híbrido <span class="dot-gold"></span> Orquestrado por IA com Validação Humana</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="pill pill-ok mono">◆ MVP 10/10 + Ondas 1–4</span>
+        <span class="pill pill-cyan mono">MCP ONLINE · 18 tools</span>
+        <span class="pill pill-gold mono">Porta :4304</span>
+        <button class="btn-theme" id="themeToggle" type="button">Tema Claro</button>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="visao-geral" data-minerva-section="visao-geral">
+      <div class="eyebrow mono">CONTEXTO EXECUTIVO &amp; TÉCNICO // BASELINE CONSOLIDADO</div>
+      <h1>Sua squad híbrida. Da ideia ao handoff dev-ready.</h1>
+      <p>
+        O <strong>Jarvis</strong> atua como um time multidisciplinar sob demanda combinando humanos e até
+        <strong>16 papéis especialistas</strong> com <strong>Skills Determinísticas (0 tokens) e de IA</strong>,
+        conduzindo produtos digitais do Discovery Profundo até FinOps 12M, Protótipos HTML interativos,
+        Backlog/RACI/Gantt, Contratos OpenAPI 3.1 + SQL/DDL, AppSec/Pentest/QA/LGPD e pacote
+        <code>09-handoff/</code> pronto para Coding Agents.
+      </p>
+      <div class="hero-meta mono" style="font-size:12px;">
+        <span class="pill">GitHub: <a href="https://github.com/AuronForge/jarvis" target="_blank" rel="noreferrer">AuronForge/jarvis</a></span>
+        <span class="pill">Web UI: http://127.0.0.1:4304</span>
+        <span class="pill">Testes: 11/11 pytest + stdio MCP live</span>
+      </div>
+    </section>
+
+    <!-- KPI Strip -->
+    <section class="kpi-grid" id="metricas" data-minerva-section="metricas">
+      <div class="kpi">
+        <div class="kpi-val mono">16</div>
+        <div class="kpi-lbl">Papéis Especialistas</div>
+        <div class="kpi-sub">4 modos: agent, hybrid, human, off</div>
+      </div>
+      <div class="kpi green">
+        <div class="kpi-val mono">14</div>
+        <div class="kpi-lbl">Skills Oficiais</div>
+        <div class="kpi-sub">9 determinísticas (0 tok) + 5 IA</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val mono">8</div>
+        <div class="kpi-lbl">Etapas Modulares</div>
+        <div class="kpi-sub">Decision Gates + skip opcional</div>
+      </div>
+      <div class="kpi gold">
+        <div class="kpi-val mono">18 + 4</div>
+        <div class="kpi-lbl">MCP Híbrido</div>
+        <div class="kpi-sub">18 tools · 4 resources (269ms)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val mono">5</div>
+        <div class="kpi-lbl">Clientes MCP</div>
+        <div class="kpi-sub">Claude, Gemini, Codex, Ultron, AGY</div>
+      </div>
+      <div class="kpi green">
+        <div class="kpi-val mono">11/11</div>
+        <div class="kpi-lbl">Suíte Pytest</div>
+        <div class="kpi-sub">Build TS/Vite: 0 erros</div>
+      </div>
+    </section>
+
+    <!-- Interactive Explorer: Pipeline, Squad, Skills, MCP -->
+    <section id="capacidades" data-minerva-section="capacidades">
+      <div class="sec-head">
+        <h2>Exploração da Plataforma Entregue</h2>
+        <span class="mono">Clique nas abas para inspecionar cada camada</span>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="pipeline" type="button">Pipeline (8 Etapas)</button>
+        <button class="tab-btn" data-tab="squad" type="button">Squad Híbrida (16 Papéis)</button>
+        <button class="tab-btn" data-tab="skills" type="button">Skills &amp; Governança</button>
+        <button class="tab-btn" data-tab="mcp" type="button">MCP, CLI &amp; Segurança</button>
+      </div>
+
+      <!-- Tab 1: Pipeline -->
+      <div class="tab-panel active" id="tab-pipeline">
+        <div class="grid-4">
+          <div class="pipe-step">
+            <div class="pipe-num mono"><span>01 · DISCOVERY</span><span class="badge b-agent">Radar 7D</span></div>
+            <div class="pipe-title">Discovery Multi-Rodada</div>
+            <div class="pipe-desc">Radar de 7 dimensões (0–100%), Context Hub multimodal <code>[SRC-XX]</code> (PDF, DOCX, Vision e Áudio STT via BYOK).</div>
+          </div>
+          <div class="pipe-step">
+            <div class="pipe-num mono"><span>02 · BUSINESS</span><span class="badge b-off">skip</span></div>
+            <div class="pipe-title">Lean Canvas &amp; FinOps 12M</div>
+            <div class="pipe-desc"><code>viabilidade-custos.xlsx</code> com fórmulas <code>SUMIF</code>, projeção 12 meses e auditoria determinística.</div>
+          </div>
+          <div class="pipe-step">
+            <div class="pipe-num mono"><span>03 · STRATEGY</span><span class="badge b-hybrid">RICE</span></div>
+            <div class="pipe-title">Roadmap &amp; Recorte MVP</div>
+            <div class="pipe-desc">Priorização matemática RICE/MoSCoW e cronograma <code>roadmap.xlsx</code> (Gantt).</div>
+          </div>
+          <div class="pipe-step">
+            <div class="pipe-num mono"><span>04 · UX / UI</span><span class="badge b-off">skip</span></div>
+            <div class="pipe-title">Protótipos HTML Interativos</div>
+            <div class="pipe-desc">Jornadas, <code>mapa-telas.mmd</code> e protótipos navegáveis em <code>iframe sandbox</code> prontos para Minerva.</div>
+          </div>
+          <div class="pipe-step">
+            <div class="pipe-num mono"><span>05 · BACKLOG</span><span class="badge b-human">0-tok audit</span></div>
+            <div class="pipe-title">Épicos, Stories BDD &amp; Sprints</div>
+            <div class="pipe-desc"><code>backlog.md/.xlsx/.csv</code> auditado contra dependências circulares e escala Fibonacci.</div>
+          </div>
+          <div class="pipe-step">
+            <div class="pipe-num mono"><span>06 · ARCHITECT</span><span class="badge b-agent">OpenAPI 3.1</span></div>
+            <div class="pipe-title">Tech Spec, Contratos &amp; .sd</div>
+            <div class="pipe-desc">ADRs, <code>openapi.yaml</code>, <code>schema.sql</code>, <code>tracking-plan.xlsx</code>, Mermaid e <code>sequencediagram.org</code>.</div>
+          </div>
+          <div class="pipe-step">
+            <div class="pipe-num mono"><span>07 · APPSEC/QA</span><span class="badge b-off">skip</span></div>
+            <div class="pipe-title">STRIDE, Pentest, QA &amp; LGPD</div>
+            <div class="pipe-desc">Threat model OWASP/STRIDE, <code>pentest-checklist.xlsx</code>, <code>qa-test-cases.xlsx</code> e <code>mapa-dados-lgpd.xlsx</code>.</div>
+          </div>
+          <div class="pipe-step">
+            <div class="pipe-num mono"><span>08 · EXPORT</span><span class="badge b-hybrid">Dev-Ready</span></div>
+            <div class="pipe-title">Pacote ZIP + 09-handoff/</div>
+            <div class="pipe-desc"><code>gestao-completa.xlsx</code> (RACI/Gantt/Riscos), <code>.zip</code>, <code>CLAUDE.md</code>, <code>AGENTS.md</code> e <code>tasks/</code> topológicas.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Squad -->
+      <div class="tab-panel" id="tab-squad">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Produto, Negócio &amp; Gestão <span class="badge b-agent">5 papéis</span></h3>
+            <ul>
+              <li><strong>Product Manager (PM)</strong> — Discovery Radar, visão, KPIs e estratégia</li>
+              <li><strong>Product Owner (PO)</strong> — Recorte MVP, épicos, stories BDD e sprints</li>
+              <li><strong>Product Designer (UX/UI)</strong> — Jornadas, mapa de telas e protótipos HTML</li>
+              <li><strong>Business / FinOps Analyst</strong> — Lean Canvas, monetização e viabilidade 12M</li>
+              <li><strong>PMO / Delivery Manager</strong> — Cronograma Gantt, RACI, riscos e impacto</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Engenharia, Dados &amp; Operação <span class="badge b-hybrid">6 papéis</span></h3>
+            <ul>
+              <li><strong>Solutions Architect</strong> — Arquitetura macro, ADRs, Mermaid e <code>.sd</code></li>
+              <li><strong>Backend Specialist</strong> — Contratos OpenAPI 3.1, SQL/DDL e domínio</li>
+              <li><strong>Frontend Specialist</strong> — Arquitetura de UI, estado e design tokens</li>
+              <li><strong>DevOps / SRE</strong> — Docker, CI/CD, observabilidade e custo de infra</li>
+              <li><strong>Data / Analytics &amp; AI</strong> — Tracking plan, BI e evals de IA</li>
+              <li><strong>Mobile Specialist</strong> — iOS/Android, offline-first e publicação em lojas</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Qualidade, Segurança &amp; Conformidade <span class="badge b-human">3 papéis</span></h3>
+            <ul>
+              <li><strong>QA Engineer</strong> — Casos de teste, auditoria BDD e cobertura REQ → TEST</li>
+              <li><strong>AppSec / Pentester</strong> — Threat modeling STRIDE/OWASP e plano de Pentest</li>
+              <li><strong>Legal / DPO</strong> — Mapeamento de dados pessoais (ROPA/LGPD)</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Lançamento, Playbooks &amp; Memória <span class="badge b-hybrid">2 papéis + 5 playbooks</span></h3>
+            <ul>
+              <li><strong>PMM / GTM</strong> &amp; <strong>Tech Writer / Enablement</strong></li>
+              <li><strong>5 Playbooks prontos:</strong> <code>saas-b2b</code>, <code>app-mobile</code>, <code>api-microservice</code>, <code>produto-ia-rag</code>, <code>ecommerce</code></li>
+              <li><strong>Sala de Guerra (War Room)</strong> com stream SSE ao vivo + <strong>Lições Aprendidas</strong> <code>[LESSON-XX]</code></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Skills & Governance -->
+      <div class="tab-panel" id="tab-skills">
+        <div class="grid-2">
+          <div class="card">
+            <h3>9 Skills Determinísticas <span class="badge b-human">0 tokens</span></h3>
+            <ul>
+              <li><code>rice-calculator</code> · ranking RICE e consistência MoSCoW</li>
+              <li><code>finops-calculator</code> · ROI, break-even e sanidade financeira</li>
+              <li><code>backlog-integrity-audit</code> · BDD, Fibonacci e detecção de ciclos</li>
+              <li><code>diagram-linter</code> · validação sintática Mermaid e <code>.sd</code></li>
+              <li><code>openapi-linter</code> &amp; <code>sql-ddl-linter</code> · contratos validados</li>
+              <li><code>stage-consistency-audit</code>, <code>security-qa-audit</code> e <code>traceability-audit</code></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Governança, Handoff &amp; Coding Agents <span class="badge b-hybrid">Controlado</span></h3>
+            <ul>
+              <li><strong>Edição Inline + Refinamento por Trecho + Diff Visual</strong> com snapshots</li>
+              <li><strong>Grafo de Rastreabilidade (0 tok)</strong> + <strong>Análise de Impacto (BFS)</strong></li>
+              <li><strong>Baselines versionadas</strong> (<code>v1.0</code> vs <code>v1.1</code>) com comparador</li>
+              <li><strong>Pacote Dev-Ready:</strong> <code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>specs/</code> e <code>tasks/manifest.json</code></li>
+              <li><strong>Coding Agents:</strong> <code>dry-run</code> seguro por padrão e <code>--execute</code> em branch git isolada</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: MCP, CLI & Security -->
+      <div class="tab-panel" id="tab-mcp">
+        <div class="grid-2">
+          <div class="card">
+            <h3>MCP Híbrido Conectado em 5 Clientes <span class="badge b-agent">269ms</span></h3>
+            <ul>
+              <li><strong>Local (stdio):</strong> <code>packages/mcp-local/dist/index.js</code> (porta <code>4304</code>)</li>
+              <li><strong>Remoto (HTTP):</strong> <code>GET/POST /api/mcp</code> (+ alias <code>/api/jsonrpc</code>)</li>
+              <li><strong>Registrado em:</strong> Claude Code, Gemini CLI, Codex, Ultron MCP Hub e Antigravity</li>
+              <li><strong>Exposto:</strong> 18 tools + 4 resources (<code>jarvis://roles</code>, <code>skills</code>, <code>playbooks</code>, <code>lessons</code>)</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Segurança, Colaboração &amp; Self-Hosted <span class="badge b-hybrid">Pronto</span></h3>
+            <ul>
+              <li><strong>Auth OTP + RBAC</strong> (<code>local</code> livre sem login | <code>otp</code> com tokens HMAC)</li>
+              <li><strong>Proteção MCP:</strong> exige Bearer OTP ou <code>JARVIS_MCP_API_KEY</code> fora do modo local</li>
+              <li><strong>Cofre BYOK Criptografado</strong> (Encrypt-then-MAC) integrado a LLMs, Vision e Áudio STT</li>
+              <li><strong>Marketplace <code>.jpack</code></strong> (SHA-256, bloqueia <code>.py</code> por padrão) + <strong>Docker 1-comando</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roadmap Table -->
+    <section id="roadmap" data-minerva-section="roadmap">
+      <div class="sec-head">
+        <h2>Roadmap de Evolução (v1.0 → v2.0)</h2>
+        <span class="mono">docs/10-roadmap.md · docs/jarvis-roadmap-acompanhamento.xlsx</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Versão</th>
+              <th>Status</th>
+              <th>Janela</th>
+              <th>Foco &amp; Entregas Principais</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono"><strong>v1.0</strong></td>
+              <td><span class="badge b-human">◆ Entregue</span></td>
+              <td class="mono">Concluído</td>
+              <td>MVP 10/10 + Ondas 1–4, 16 papéis, 14 skills, SSE ao vivo, BYOK Vision/Áudio STT, MCP Híbrido (5 clientes), CLI global, Rebrand Hybrid Nexus, porta <code>4304</code> e 10 guias em <code>docs/</code>.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>v1.1</strong></td>
+              <td><span class="badge b-agent">○ Próximo</span></td>
+              <td class="mono">2–4 sem.</td>
+              <td>Calibração em 2 projetos reais com LLMs vivos (<code>cli:claude</code>/<code>cli:gemini</code>), validação Docker + SMTP OTP real, testes ao vivo das bridges (Ultron/Alexandria/Minerva) e smoke E2E Playwright.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>v1.5</strong></td>
+              <td><span class="badge b-hybrid">○ Planejado</span></td>
+              <td class="mono">1–2 meses</td>
+              <td>Persistência PostgreSQL + Redis, RBAC granular por projeto, sync bidirecional GitHub/Linear/Jira + PR automático, editor visual de <code>SKILL.md</code> e painel FinOps de consumo.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>v2.0</strong></td>
+              <td><span class="badge b-off">○ Futuro</span></td>
+              <td class="mono">3–6 meses</td>
+              <td>Multi-tenancy + SSO, Coding Agents em containers efêmeros isolados, Continuous Discovery (drift Spec ↔ Código), Marketplace <code>.jpack</code> assinado e Evals contínuos das Skills.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Documentation & Operations -->
+    <section id="operacao" data-minerva-section="operacao">
+      <div class="sec-head">
+        <h2>Como Operar Agora na Sua Máquina</h2>
+        <span class="mono">Modo Local · Porta 4304</span>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Web UI Local</h3>
+          <p>Acesse <code>http://127.0.0.1:4304</code> ou rode <code>jarvis.cmd ui</code> em qualquer terminal. Alternância Dark/Light integrada no topo da sidebar.</p>
+        </div>
+        <div class="card">
+          <h3>CLI Global (25 comandos)</h3>
+          <p><code>jarvis.cmd doctor</code>, <code>jarvis.cmd init</code>, <code>jarvis.cmd run</code>, <code>jarvis.cmd war-room</code>, <code>jarvis.cmd trace</code>, <code>jarvis.cmd handoff</code> e <code>jarvis.cmd mcp-config</code>.</p>
+        </div>
+        <div class="card">
+          <h3>Via Agentes MCP</h3>
+          <p>Chame diretamente <code>jarvis_create_project</code>, <code>jarvis_run_stage</code>, <code>jarvis_summon_war_room</code> ou <code>jarvis_generate_handoff</code> no Claude, Gemini, Codex, Ultron ou Antigravity.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span class="mono">Jarvis v1.0.0 · Hybrid Nexus Design System</span>
+      <span>Repositório: https://github.com/AuronForge/jarvis</span>
+    </footer>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const btn = document.getElementById("themeToggle");
+    btn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      btn.textContent = next === "dark" ? "Tema Claro" : "Tema Escuro";
+    });
+    document.querySelectorAll(".tab-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((x) => x.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        b.classList.add("active");
+        document.getElementById("tab-" + b.dataset.tab).classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
